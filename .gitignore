@@ -1,0 +1,28 @@
+# Gradle
+.gradle/
+build/
+out/
+/gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Fabric
+run/
+*.jar
+
+# Local config
+local.properties

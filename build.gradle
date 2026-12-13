@@ -1,0 +1,81 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url = "https://maven.fabricmc.net/" }
+        maven { url = "https://maven.parchmentmc.org/" }
+    }
+    dependencies {
+        classpath "net.fabricmc:fabric-loom:1.4.6"
+    }
+}
+
+apply plugin: "fabric-loom"
+apply plugin: "maven-publish"
+
+version = "1.0.0"
+group = "com.example.magmaboss"
+archivesBaseName = "magma-boss-mod"
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+minecraft {
+    version = "1.21.1"
+    mappings = "net.fabricmc:intermediary:1.21.1"
+    runs {
+        client {
+            workingDirectory = file("run")
+            property "fabric.dli.config", "default"
+        }
+        server {
+            workingDirectory = file("run")
+            property "fabric.dli.config", "default"
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:1.21.1"
+    mappings "net.fabricmc:intermediary:1.21.1"
+    modImplementation "net.fabricmc:fabric-loader:0.16.14"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.116.0+1.21.1"
+    modImplementation "software.bernie.geckolib:geckolib-fabric-1.21.1:4.4.4"
+    include "net.fabricmc:intermediary:1.21.1"
+}
+
+repositories {
+    mavenCentral()
+    maven { url = "https://maven.fabricmc.net/" }
+    maven { url = "https://maven.parchmentmc.org/" }
+    maven { url = "https://maven.geckolib.com/" }
+}
+
+jar {
+    manifest {
+        attributes(
+            "Fabric-Mod-Loader": ">=0.16.14",
+            "Implementation-Title": project.name,
+            "Implementation-Version": project.version,
+            "Implementation-Vendor": "com.example.magmaboss"
+        )
+    }
+}
+
+tasks.named("jar") {
+    from(sourceSets.main.resources) {
+        include "fabric.mod.json"
+        include "geckolib.json"
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            artifact(jar)
+        }
+    }
+    repositories {
+        mavenCentral()
+    }
+}
